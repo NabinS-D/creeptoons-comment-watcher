@@ -43,18 +43,18 @@ TOKEN = os.environ.get("FB_PAGE_TOKEN", "")
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "")
 DRY_RUN = os.environ.get("DRY_RUN", "1") == "1"
 
-WINDOW_DAYS = 7
+WINDOW_DAYS = 30
 MAX_FIRST_COMMENTS = 5
-MAX_REPLIES = 12
+MAX_REPLIES = 15
 MAX_REPLIES_PER_THREAD = 2
 MAX_PAGES = 4
 POSTS_PAGE_LIMIT = 25
 COMMENTS_PAGE_LIMIT = 50
 MAX_REPLIED_MEMORY = 2000
 # Hidden-author comments: Facebook omits `from` on comments under privacy or
-# integrity holds while keeping the text readable. Reply only to substantive,
-# link-free messages so genuine privacy-restricted users still get answers.
-HIDDEN_MIN_CHARS = 30
+# integrity holds while keeping the text readable. Reply to link-free comments
+# that contain actual words so short real questions aren't silently dropped.
+HIDDEN_MIN_CHARS = 4
 _HAS_URL = re.compile(r"https?://|www\.", re.IGNORECASE)
 REQUEST_TIMEOUT = 25
 GEMINI_RETRIES = 3
@@ -225,8 +225,9 @@ def gemini(prompt: str) -> str:
     for attempt in range(2):
         extra = "" if attempt == 0 else (
             "\n\nIMPORTANT RETRY NOTE: Previous draft failed quality check "
-            f"({last_reason}). Write 1–2 complete, natural plain-text sentences "
-            "with zero banned clichés."
+            f"({last_reason}). Do NOT start with 'Spot on', 'Thank you so much', "
+            "or 'Thanks so much'. Start directly with a fresh point in 1–2 "
+            "complete, natural plain-text sentences."
         )
         text, finish_reason = _call_gemini_once(prompt + extra)
         reason = _validate_generated_text(text, finish_reason)
@@ -357,7 +358,7 @@ def render_published_md(published_list, stats, activity) -> str:
         f"{datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M')} — "
         f"first comments: {first} | replies: {replies} | hidden skipped: {hidden} | errors: {errors}_",
         "",
-        "## Published posts & reels (last 7 days)",
+        f"## Published posts & reels (last {WINDOW_DAYS} days)",
         "",
         "| Post / Reel | Published (UTC) | Type | Page first-comment | Top-level comments |",
         "|---|---|---|---|---|",
@@ -378,7 +379,7 @@ def render_published_md(published_list, stats, activity) -> str:
             msg = uc["message"].replace("\n", " ").replace("|", "/")
             lines.append(f"- `{when}` **{uc['name'] or '(hidden)'}** on {p['kind']} {p['id']}: {msg}")
     if not any_comments:
-        lines.append("- (none in the last 7 days)")
+        lines.append(f"- (none in the last {WINDOW_DAYS} days)")
 
     lines += ["", "## Watcher activity log (latest 20 actions)", ""]
     if not activity:
@@ -445,7 +446,7 @@ def _is_eligible_comment(msg: str, frm: dict) -> tuple[bool, bool]:
     if frm_id:
         return True, False
     cleaned = (msg or "").strip()
-    if len(cleaned) < HIDDEN_MIN_CHARS or _HAS_URL.search(cleaned):
+    if len(cleaned) < HIDDEN_MIN_CHARS or not re.search(r"\w", cleaned) or _HAS_URL.search(cleaned):
         return False, True
     return True, False
 
@@ -682,7 +683,7 @@ def main() -> int:
                     thread = graph_paginated(
                         f"{c['id']}/comments",
                         {
-                            "fields": "id,from{id,name},message,created_time",
+                            "fields": "id,from{id,name},message,created_time,parent{id}",
                             "filter": "stream",
                             "limit": COMMENTS_PAGE_LIMIT,
                         },
@@ -694,9 +695,14 @@ def main() -> int:
 
                 thread.sort(key=lambda r: r.get("created_time", ""))
                 page_replies = [r for r in thread if (r.get("from") or {}).get("id") == PAGE_ID]
+                live_answered_parents = {
+                    (r.get("parent") or {}).get("id")
+                    for r in page_replies
+                    if (r.get("parent") or {}).get("id")
+                }
                 answered_in_thread = sum(
                     1 for r in ([c] + thread)
-                    if r["id"] in replied_ids
+                    if r["id"] in replied_ids or r["id"] in live_answered_parents
                 )
                 effective_replies = max(
                     len(page_replies),
@@ -708,7 +714,7 @@ def main() -> int:
                     continue
 
                 if effective_replies == 0:
-                    if c["id"] in replied_ids:
+                    if c["id"] in replied_ids or c["id"] in live_answered_parents:
                         continue
                     post_reply_to_target(
                         cap=cap,
@@ -737,7 +743,7 @@ def main() -> int:
                         r_frm = r.get("from") or {}
                         if r_frm.get("id") == PAGE_ID:
                             continue
-                        if r["id"] in replied_ids:
+                        if r["id"] in replied_ids or r["id"] in live_answered_parents:
                             continue
                         r_eligible, _ = _is_eligible_comment(r.get("message", ""), r_frm)
                         if not r_eligible:
@@ -777,7 +783,7 @@ def main() -> int:
                     thread = graph_paginated(
                         f"{c['id']}/comments",
                         {
-                            "fields": "id,from{id,name},message,created_time",
+                            "fields": "id,from{id,name},message,created_time,parent{id}",
                             "filter": "stream",
                             "limit": COMMENTS_PAGE_LIMIT,
                         },
@@ -788,6 +794,11 @@ def main() -> int:
                     continue
 
                 thread.sort(key=lambda r: r.get("created_time", ""))
+                live_answered_parents = {
+                    (r.get("parent") or {}).get("id")
+                    for r in thread
+                    if (r.get("from") or {}).get("id") == PAGE_ID and (r.get("parent") or {}).get("id")
+                }
                 by_partner: dict[str, list[dict]] = {}
                 for r in thread:
                     r_frm = r.get("from") or {}
@@ -805,12 +816,18 @@ def main() -> int:
                     if posted_replies >= MAX_REPLIES:
                         break
                     thread_key = f"{c['id']}:{partner_id}"
-                    answered_count = sum(1 for r in partner_msgs if r["id"] in replied_ids)
+                    answered_count = sum(
+                        1 for r in partner_msgs
+                        if r["id"] in replied_ids or r["id"] in live_answered_parents
+                    )
                     effective_replies = max(thread_counts.get(thread_key, 0), answered_count)
                     if effective_replies >= MAX_REPLIES_PER_THREAD:
                         thread_counts[thread_key] = effective_replies
                         continue
-                    unanswered = [r for r in partner_msgs if r["id"] not in replied_ids]
+                    unanswered = [
+                        r for r in partner_msgs
+                        if r["id"] not in replied_ids and r["id"] not in live_answered_parents
+                    ]
                     if not unanswered:
                         continue
                     target = unanswered[-1]
