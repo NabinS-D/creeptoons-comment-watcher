@@ -1,0 +1,49 @@
+name: CreepToons sweep
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "DRY_RUN (1 = report only, 0 = post for real). Leave empty to use the DRY_RUN repo variable."
+
+permissions:
+  contents: write
+
+concurrency:
+  group: creeptoons-sweep
+  cancel-in-progress: false
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run sweep
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || vars.DRY_RUN || '1' }}
+        run: python watcher.py
+
+      - name: Commit state
+        if: env.DRY_RUN != '1'
+        run: |
+          git config user.name "creeptoons-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state/
+          if git diff --cached --quiet; then
+            echo "no state changes"
+          else
+            git commit -m "chore: sweep state update [skip ci]"
+            git pull --rebase origin main || true
+            git push || (git pull --rebase origin main && git push)
+          fi
