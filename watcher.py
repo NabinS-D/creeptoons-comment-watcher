@@ -594,11 +594,11 @@ def main() -> int:
             iid = it["id"]
             cap = caption_of(it)
             try:
-                comments = graph_paginated(
+                all_comments = graph_paginated(
                     f"{iid}/comments",
                     {
-                        "fields": "id,from{id,name},message,created_time",
-                        "filter": "toplevel",
+                        "fields": "id,from{id,name},message,created_time,parent{id}",
+                        "filter": "stream",
                         "limit": COMMENTS_PAGE_LIMIT,
                     },
                 )
@@ -606,6 +606,31 @@ def main() -> int:
                 print(f"[warn] comments for {iid}: {e}")
                 errors += 1
                 continue
+
+            all_comments.sort(key=lambda c: c.get("created_time", ""))
+            children_by_parent: dict[str, list[dict]] = {}
+            comments: list[dict] = []
+            for item_c in all_comments:
+                par_id = (item_c.get("parent") or {}).get("id")
+                if par_id:
+                    children_by_parent.setdefault(par_id, []).append(item_c)
+                else:
+                    comments.append(item_c)
+
+            def descendants_of(root_id: str) -> list[dict]:
+                desc: list[dict] = []
+                queue = list(children_by_parent.get(root_id, []))
+                seen_desc = set()
+                while queue:
+                    node = queue.pop(0)
+                    nid = node["id"]
+                    if nid in seen_desc:
+                        continue
+                    seen_desc.add(nid)
+                    desc.append(node)
+                    queue.extend(children_by_parent.get(nid, []))
+                desc.sort(key=lambda r: r.get("created_time", ""))
+                return desc
 
             page_commented = (iid in first_commented) or any(
                 (c.get("from") or {}).get("id") == PAGE_ID for c in comments
@@ -679,21 +704,7 @@ def main() -> int:
                 if thread_counts.get(thread_key, 0) >= MAX_REPLIES_PER_THREAD:
                     continue
 
-                try:
-                    thread = graph_paginated(
-                        f"{c['id']}/comments",
-                        {
-                            "fields": "id,from{id,name},message,created_time,parent{id}",
-                            "filter": "stream",
-                            "limit": COMMENTS_PAGE_LIMIT,
-                        },
-                    )
-                except SweepError as e:
-                    print(f"[warn] replies of {c['id']}: {e}")
-                    errors += 1
-                    continue
-
-                thread.sort(key=lambda r: r.get("created_time", ""))
+                thread = descendants_of(c["id"])
                 page_replies = [r for r in thread if (r.get("from") or {}).get("id") == PAGE_ID]
                 live_answered_parents = {
                     (r.get("parent") or {}).get("id")
@@ -779,21 +790,7 @@ def main() -> int:
                     break
                 if (c.get("from") or {}).get("id") != PAGE_ID:
                     continue
-                try:
-                    thread = graph_paginated(
-                        f"{c['id']}/comments",
-                        {
-                            "fields": "id,from{id,name},message,created_time,parent{id}",
-                            "filter": "stream",
-                            "limit": COMMENTS_PAGE_LIMIT,
-                        },
-                    )
-                except SweepError as e:
-                    print(f"[warn] replies of {c['id']}: {e}")
-                    errors += 1
-                    continue
-
-                thread.sort(key=lambda r: r.get("created_time", ""))
+                thread = descendants_of(c["id"])
                 live_answered_parents = {
                     (r.get("parent") or {}).get("id")
                     for r in thread
