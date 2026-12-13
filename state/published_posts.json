@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T03:41:34.060637+00:00",
+  "updated_at": "2026-12-13T18:32:07.037111+00:00",
   "window_days": 30,
   "posts": [
     {
@@ -10,7 +10,7 @@
       "caption": "Houska Castle: The Gateway to Hell\nA 13th-century fortress built over a bottomless pit, designed with inward-facing walls to keep something ",
       "scanned": true,
       "page_first_comment": true,
-      "top_level_comments": 0,
+      "top_level_comments": 1,
       "user_comments": []
     },
     {
@@ -239,9 +239,9 @@
       "created_time": "2026-11-13T16:00:00+0000",
       "permalink": "https://www.facebook.com/reel/1013613511763388/",
       "caption": "UFO Night Sighting: TR-3B Military Black Project\n\nSilent anti-gravity aerospace prototype observed executing unassisted 90-degree vector man",
-      "scanned": true,
-      "page_first_comment": true,
-      "top_level_comments": 1,
+      "scanned": false,
+      "page_first_comment": false,
+      "top_level_comments": 0,
       "user_comments": []
     },
     {
