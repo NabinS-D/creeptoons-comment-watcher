@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-12T11:55:07.797964+00:00",
+  "updated_at": "2026-12-13T03:41:34.060637+00:00",
   "window_days": 30,
   "posts": [
+    {
+      "id": "1170796379455586_122156093667387744",
+      "kind": "reel",
+      "created_time": "2026-12-13T00:30:00+0000",
+      "permalink": "https://www.facebook.com/reel/1289928996668553/",
+      "caption": "Houska Castle: The Gateway to Hell\nA 13th-century fortress built over a bottomless pit, designed with inward-facing walls to keep something ",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 0,
+      "user_comments": []
+    },
     {
       "id": "1170796379455586_122156093637387744",
       "kind": "reel",
@@ -10,7 +21,7 @@
       "caption": "The Château de Brissac (The Green Lady)\nSilenced within these stone walls in the 1400s, her phantom still wanders the tower in a tattered gr",
       "scanned": true,
       "page_first_comment": true,
-      "top_level_comments": 0,
+      "top_level_comments": 1,
       "user_comments": []
     },
     {
@@ -239,9 +250,9 @@
       "created_time": "2026-11-12T16:00:01+0000",
       "permalink": "https://www.facebook.com/reel/1594170541987049/",
       "caption": "UFO Night Sighting: 911 Dispatch Collapse\n\nCounty emergency dispatches overwhelmed as identical triangular aerial objects are sighted across",
-      "scanned": true,
-      "page_first_comment": true,
-      "top_level_comments": 1,
+      "scanned": false,
+      "page_first_comment": false,
+      "top_level_comments": 0,
       "user_comments": []
     },
     {
@@ -536,17 +547,6 @@
       "created_time": "2026-10-23T20:30:12+0000",
       "permalink": "https://www.facebook.com/reel/2543741542814893/",
       "caption": "🩸 THE CREEPY TRUE STORY: POPE LICK MONSTER\n\nThis dark and disturbing tale has been buried in history for decades. Every detail you are about",
-      "scanned": false,
-      "page_first_comment": false,
-      "top_level_comments": 0,
-      "user_comments": []
-    },
-    {
-      "id": "1170796379455586_122139690303387744",
-      "kind": "reel",
-      "created_time": "2026-10-22T20:30:01+0000",
-      "permalink": "https://www.facebook.com/reel/1777506553389978/",
-      "caption": "🩸 THE CREEPY TRUE STORY: PONT SAINT ESPRIT HALLUCINATION\n\nThis dark and disturbing tale has been buried in history for decades. Every detail",
       "scanned": false,
       "page_first_comment": false,
       "top_level_comments": 0,
