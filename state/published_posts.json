@@ -1,7 +1,29 @@
 {
-  "updated_at": "2026-12-14T08:15:09.124860+00:00",
+  "updated_at": "2026-12-15T05:16:06.788251+00:00",
   "window_days": 30,
   "posts": [
+    {
+      "id": "1170796379455586_122156098389387744",
+      "kind": "reel",
+      "created_time": "2026-12-15T00:30:02+0000",
+      "permalink": "https://www.facebook.com/reel/1721243459569331/",
+      "caption": "The Witch House of Salem is the only surviving structure tied directly to the 1692 trials, where Judge Jonathan Corwin once interrogated the",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 0,
+      "user_comments": []
+    },
+    {
+      "id": "1170796379455586_122156093949387744",
+      "kind": "reel",
+      "created_time": "2026-12-15T00:30:02+0000",
+      "permalink": "https://www.facebook.com/reel/1913257336510996/",
+      "caption": "The Witch House of Salem\nThe only standing structure tied directly to 1692. Inside, Judge Jonathan Corwin interrogated the accused, whose tr",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 0,
+      "user_comments": []
+    },
     {
       "id": "1170796379455586_122156093847387744",
       "kind": "reel",
@@ -10,7 +32,7 @@
       "caption": "The Axe of Lizzie Borden (1892)\nFall River, Massachusetts: both parents found lifeless inside a locked Victorian home while Lizzie stood cal",
       "scanned": true,
       "page_first_comment": true,
-      "top_level_comments": 0,
+      "top_level_comments": 1,
       "user_comments": []
     },
     {
@@ -239,9 +261,9 @@
       "created_time": "2026-11-14T16:00:05+0000",
       "permalink": "https://www.facebook.com/reel/1135662932264696/",
       "caption": "UFO Night Sighting: Raw Civilian Panic Telemetry\n\nRaw unedited smartphone recordings from multiple suburban neighborhoods documenting uniden",
-      "scanned": true,
-      "page_first_comment": true,
-      "top_level_comments": 1,
+      "scanned": false,
+      "page_first_comment": false,
+      "top_level_comments": 0,
       "user_comments": []
     },
     {
@@ -525,28 +547,6 @@
       "created_time": "2026-10-26T20:30:00+0000",
       "permalink": "https://www.facebook.com/reel/1523710256187563/",
       "caption": "🩸 THE CREEPY TRUE STORY: RUDOLPH FENTZ TIMESLIP 1950\n\nThis dark and disturbing tale has been buried in history for decades. Every detail you",
-      "scanned": false,
-      "page_first_comment": false,
-      "top_level_comments": 0,
-      "user_comments": []
-    },
-    {
-      "id": "1170796379455586_122139691167387744",
-      "kind": "reel",
-      "created_time": "2026-10-25T20:30:03+0000",
-      "permalink": "https://www.facebook.com/reel/1578643929958894/",
-      "caption": "🩸 THE CREEPY TRUE STORY: ROUGAROU LOUISIANA BAYOU\n\nThis dark and disturbing tale has been buried in history for decades. Every detail you ar",
-      "scanned": false,
-      "page_first_comment": false,
-      "top_level_comments": 0,
-      "user_comments": []
-    },
-    {
-      "id": "1170796379455586_122139690891387744",
-      "kind": "reel",
-      "created_time": "2026-10-24T20:30:00+0000",
-      "permalink": "https://www.facebook.com/reel/2583074505488547/",
-      "caption": "🩸 THE CREEPY TRUE STORY: RADIUM GIRLS GLOW\n\nThis dark and disturbing tale has been buried in history for decades. Every detail you are about",
       "scanned": false,
       "page_first_comment": false,
       "top_level_comments": 0,
