@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-15T05:16:06.788251+00:00",
+  "updated_at": "2026-12-16T01:17:32.689624+00:00",
   "window_days": 30,
   "posts": [
+    {
+      "id": "1170796379455586_122156096457387744",
+      "kind": "reel",
+      "created_time": "2026-12-16T00:30:04+0000",
+      "permalink": "https://www.facebook.com/reel/1134965342499328/",
+      "caption": "Not Loch Ness: The Terrifying Kelpie of Loch Morar\nA sleek black stallion waited by the misty shore, inviting children to climb aboard. As i",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 0,
+      "user_comments": []
+    },
     {
       "id": "1170796379455586_122156098389387744",
       "kind": "reel",
@@ -10,7 +21,7 @@
       "caption": "The Witch House of Salem is the only surviving structure tied directly to the 1692 trials, where Judge Jonathan Corwin once interrogated the",
       "scanned": true,
       "page_first_comment": true,
-      "top_level_comments": 0,
+      "top_level_comments": 1,
       "user_comments": []
     },
     {
@@ -21,7 +32,7 @@
       "caption": "The Witch House of Salem\nThe only standing structure tied directly to 1692. Inside, Judge Jonathan Corwin interrogated the accused, whose tr",
       "scanned": true,
       "page_first_comment": true,
-      "top_level_comments": 0,
+      "top_level_comments": 1,
       "user_comments": []
     },
     {
@@ -250,9 +261,9 @@
       "created_time": "2026-11-15T16:00:00+0000",
       "permalink": "https://www.facebook.com/reel/1142914614744193/",
       "caption": "Leaked Tape 03: Civil Defense Shelter Order\n\nDeclassified civil defense recording instructing residents to extinguish all exterior lights im",
-      "scanned": true,
-      "page_first_comment": true,
-      "top_level_comments": 1,
+      "scanned": false,
+      "page_first_comment": false,
+      "top_level_comments": 0,
       "user_comments": []
     },
     {
@@ -536,17 +547,6 @@
       "created_time": "2026-10-27T20:30:02+0000",
       "permalink": "https://www.facebook.com/reel/1107574675204013/",
       "caption": "🩸 THE CREEPY TRUE STORY: SALEM WITCH TRIALS 1692\n\nThis dark and disturbing tale has been buried in history for decades. Every detail you are",
-      "scanned": false,
-      "page_first_comment": false,
-      "top_level_comments": 0,
-      "user_comments": []
-    },
-    {
-      "id": "1170796379455586_122139691551387744",
-      "kind": "reel",
-      "created_time": "2026-10-26T20:30:00+0000",
-      "permalink": "https://www.facebook.com/reel/1523710256187563/",
-      "caption": "🩸 THE CREEPY TRUE STORY: RUDOLPH FENTZ TIMESLIP 1950\n\nThis dark and disturbing tale has been buried in history for decades. Every detail you",
       "scanned": false,
       "page_first_comment": false,
       "top_level_comments": 0,
