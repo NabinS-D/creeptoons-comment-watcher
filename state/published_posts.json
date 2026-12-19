@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T13:07:30.009273+00:00",
+  "updated_at": "2026-12-19T17:35:39.159637+00:00",
   "window_days": 30,
   "posts": [
     {
@@ -250,9 +250,9 @@
       "created_time": "2026-11-19T16:00:01+0000",
       "permalink": "https://www.facebook.com/reel/1443295834615743/",
       "caption": "Leaked Tape 03: Raw Night Sky Anomaly\n\nAuthentic multi-witness recording of luminous geometric formation maintaining static coordinate hold.",
-      "scanned": true,
-      "page_first_comment": true,
-      "top_level_comments": 1,
+      "scanned": false,
+      "page_first_comment": false,
+      "top_level_comments": 0,
       "user_comments": []
     },
     {
