@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-22T22:30:11.016441+00:00",
+  "updated_at": "2026-12-23T02:48:27.317340+00:00",
   "window_days": 30,
   "posts": [
+    {
+      "id": "1170796379455586_122156110701387744",
+      "kind": "reel",
+      "created_time": "2026-12-23T00:30:00+0000",
+      "permalink": "https://www.facebook.com/reel/1488668656530590/",
+      "caption": "Deep in the Transylvanian forest lies a circular dead zone where nothing grows, and a shepherd once vanished with two hundred sheep. Hikers ",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 0,
+      "user_comments": []
+    },
     {
       "id": "1170796379455586_122156097039387744",
       "kind": "reel",
@@ -542,9 +553,9 @@
       "user_comments": []
     },
     {
-      "id": "1170796379455586_122148831777387744",
+      "id": "1657396575976630",
       "kind": "reel",
-      "created_time": "2026-11-02T16:00:04+0000",
+      "created_time": "2026-11-02T04:11:14+0000",
       "permalink": "https://www.facebook.com/reel/1657396575976630/",
       "caption": "The Creepy True Story: Belmez Faces of Spain\n\nIn 1971, mysterious human faces began spontaneously appearing on the concrete floor of a house",
       "scanned": false,
