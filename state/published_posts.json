@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-25T20:31:28.269823+00:00",
+  "updated_at": "2026-12-26T00:31:28.651359+00:00",
   "window_days": 30,
   "posts": [
+    {
+      "id": "1170796379455586_122156135019387744",
+      "kind": "reel",
+      "created_time": "2026-12-26T00:30:08+0000",
+      "permalink": "https://www.facebook.com/reel/986832027487597/",
+      "caption": "The Pendle Witches of 1612\nWhen a nine-year-old’s courtroom testimony sealed her family's fate, it sparked one of England’s most infamous tr",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 1,
+      "user_comments": []
+    },
     {
       "id": "1170796379455586_122156134941387744",
       "kind": "reel",
@@ -817,17 +828,6 @@
       "user_comments": []
     },
     {
-      "id": "1170796379455586_122136733539387744",
-      "kind": "reel",
-      "created_time": "2026-10-15T00:30:02+0000",
-      "permalink": "https://www.facebook.com/reel/4306457683000098/",
-      "caption": "Hidden in Harbin from 1937 to 1945, Unit 731 was disguised as a timber lumber mill while conducting harrowing biological experiments.\n\nThe f",
-      "scanned": false,
-      "page_first_comment": false,
-      "top_level_comments": 0,
-      "user_comments": []
-    },
-    {
       "id": "1145649261258919",
       "kind": "reel",
       "created_time": "2026-10-01T09:23:23+0000",
@@ -855,17 +855,6 @@
       "created_time": "2026-10-01T09:21:05+0000",
       "permalink": "https://www.facebook.com/reel/1079952298202157/",
       "caption": "🩸 THE CREEPY TRUE STORY: LOST COLONY ROANOKE\n\nThis dark and disturbing tale has been buried in history for decades. Every detail you are abo",
-      "scanned": false,
-      "page_first_comment": false,
-      "top_level_comments": 0,
-      "user_comments": []
-    },
-    {
-      "id": "1085356181016349",
-      "kind": "reel",
-      "created_time": "2026-10-01T09:10:27+0000",
-      "permalink": "https://www.facebook.com/reel/1085356181016349/",
-      "caption": "🩸 THE CREEPY TRUE STORY: LONDON GREAT SMOG 1952\n\nThis dark and disturbing tale has been buried in history for decades. Every detail you are ",
       "scanned": false,
       "page_first_comment": false,
       "top_level_comments": 0,
