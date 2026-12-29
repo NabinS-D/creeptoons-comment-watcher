@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-28T20:54:46.401773+00:00",
+  "updated_at": "2026-12-29T03:22:58.253256+00:00",
   "window_days": 30,
   "posts": [
+    {
+      "id": "1170796379455586_122156135379387744",
+      "kind": "reel",
+      "created_time": "2026-12-29T00:30:00+0000",
+      "permalink": "https://www.facebook.com/reel/1717094770085213/",
+      "caption": "The Kuchisake-Onna\nA towering figure in a trench coat and surgical mask steps out from beneath the flickering streetlights. \"Am I pretty?\" s",
+      "scanned": true,
+      "page_first_comment": true,
+      "top_level_comments": 1,
+      "user_comments": []
+    },
     {
       "id": "1170796379455586_122156135211387744",
       "kind": "reel",
@@ -817,9 +828,9 @@
       "user_comments": []
     },
     {
-      "id": "1170796379455586_122139687999387744",
+      "id": "4726641367565231",
       "kind": "reel",
-      "created_time": "2026-10-16T20:30:02+0000",
+      "created_time": "2026-10-01T09:25:00+0000",
       "permalink": "https://www.facebook.com/reel/4726641367565231/",
       "caption": "🩸 THE CREEPY TRUE STORY: MAX HEADROOM BROADCAST HACK\n\nThis dark and disturbing tale has been buried in history for decades. Every detail you",
       "scanned": false,
@@ -833,17 +844,6 @@
       "created_time": "2026-10-01T09:24:23+0000",
       "permalink": "https://www.facebook.com/reel/1410034527265604/",
       "caption": "🩸 THE CREEPY TRUE STORY: MATTOON PHANTOM ANESTHETIST\n\nThis dark and disturbing tale has been buried in history for decades. Every detail you",
-      "scanned": false,
-      "page_first_comment": false,
-      "top_level_comments": 0,
-      "user_comments": []
-    },
-    {
-      "id": "1145649261258919",
-      "kind": "reel",
-      "created_time": "2026-10-01T09:23:23+0000",
-      "permalink": "https://www.facebook.com/reel/1145649261258919/",
-      "caption": "🩸 THE CREEPY TRUE STORY: MAD GASSER BOTETOURT 1933\n\nThis dark and disturbing tale has been buried in history for decades. Every detail you a",
       "scanned": false,
       "page_first_comment": false,
       "top_level_comments": 0,
