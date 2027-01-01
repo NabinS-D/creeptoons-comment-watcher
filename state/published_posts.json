@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T22:10:33.734919+00:00",
+  "updated_at": "2027-01-01T02:47:00.213810+00:00",
   "window_days": 30,
   "posts": [
     {
@@ -327,9 +327,9 @@
       "created_time": "2026-12-02T00:30:01+0000",
       "permalink": "https://www.facebook.com/reel/1624144116179904/",
       "caption": "HIGHGATE CEMETERY, LONDON (1970)\n\nOn Friday, March 13, 1970, hundreds of Londoners climbed Highgate Cemetery's rusted gates armed with woode",
-      "scanned": true,
-      "page_first_comment": true,
-      "top_level_comments": 1,
+      "scanned": false,
+      "page_first_comment": false,
+      "top_level_comments": 0,
       "user_comments": []
     },
     {
